@@ -1,0 +1,3 @@
+- [Home](Home)
+- [Modrinth API](Modrinth-API)
+- [Database Wrapper](Database-Wrapper)
