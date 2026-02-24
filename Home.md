@@ -7,7 +7,10 @@ The application consists of a **Rust backend** (Actix Web) and a **React fronten
 ## Quick Links
 
 ### Getting Started
-- [Building & Running](Building-and-Running) -- Build from source on Windows, macOS, Linux, or Docker
+- [Building from Source (Quick Start)](Building-from-Source) -- Get up and running fast with `just`
+- [Building & Running](Building-and-Running) -- Full build guide for Windows, macOS, Linux, and Docker
+- [Development Guide](Development-Guide) -- Day-to-day workflow, watch mode, testing, linting
+- [Justfile Reference](Justfile-Reference) -- Complete table of all `just` recipes
 - [Configuration](Configuration) -- CLI arguments, environment variables, and settings
 
 ### Architecture

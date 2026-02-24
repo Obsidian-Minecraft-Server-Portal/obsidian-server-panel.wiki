@@ -7,6 +7,9 @@
 | Rust | 1.85+ | Backend compilation (edition 2024) |
 | Node.js | 20+ | Frontend build tooling |
 | pnpm | 8+ | Frontend package manager |
+| [just](https://github.com/casey/just) | 1.0+ | Command runner (recommended) |
+
+> **Tip:** The project includes a `justfile` with recipes that wrap the raw `cargo` and `pnpm` commands. Run `just --list` to see all available recipes. See the [Justfile Reference](Justfile-Reference) for a full table.
 
 ### Platform-Specific Requirements
 
@@ -39,6 +42,15 @@ cargo run --features sqlite
 cargo test --features sqlite
 ```
 
+Or use `just` (every recipe defaults to `sqlite`):
+
+```bash
+just build-backend            # sqlite
+just build-backend postgres   # postgres
+just run                      # sqlite
+just run mysql                # mysql
+```
+
 ## Development Mode
 
 Development mode starts the backend with debug assertions enabled and automatically spawns a Vite dev server for frontend hot-module replacement.
@@ -48,7 +60,15 @@ Development mode starts the backend with debug assertions enabled and automatica
 pnpm install
 
 # Start the backend in debug mode (spawns Vite dev server automatically)
-cargo run --features sqlite
+just run          # or: cargo run --features sqlite
+just run postgres # or: cargo run --features postgres
+```
+
+For auto-rebuild on file changes (requires [`cargo-watch`](https://github.com/watchexec/cargo-watch)):
+
+```bash
+just watch          # or: cargo watch -x "run --features sqlite"
+just watch postgres
 ```
 
 In debug mode:
@@ -64,7 +84,7 @@ The frontend is accessible at `http://localhost:80` (or whatever `--port` is set
 ### Frontend Only
 
 ```bash
-pnpm run build:frontend
+just build-frontend   # or: pnpm run build:frontend
 ```
 
 This runs TypeScript checking (`tsc`) then Vite build. Output goes to `target/wwwroot/`, which the backend serves as static files in release mode.
@@ -72,7 +92,8 @@ This runs TypeScript checking (`tsc`) then Vite build. Output goes to `target/ww
 ### Backend Only
 
 ```bash
-cargo build --release --features sqlite
+just build-backend-release            # or: cargo build --release --features sqlite
+just build-backend-release postgres   # or: cargo build --release --features postgres
 ```
 
 The release profile is configured for size optimization:
@@ -82,16 +103,20 @@ The release profile is configured for size optimization:
 - `strip = true` (strip debug symbols)
 - `panic = "abort"` (no unwinding)
 
-### Full Build
+### Full Build + Packaging
+
+The `just build` recipe builds the frontend, compiles a release backend, and packages both into a `.zip` archive under `target/dist/`:
+
+```bash
+just build              # SQLite (default)
+just build postgres     # PostgreSQL
+just build-all          # All three backends
+```
+
+Or manually:
 
 ```bash
 pnpm run build:frontend && cargo build --release --features sqlite
-```
-
-Or using the npm script (which uses the same steps):
-
-```bash
-npm run build
 ```
 
 The compiled binary is at `target/release/obsidian_server_panel` (or `.exe` on Windows).
@@ -177,11 +202,34 @@ Cross-compilation linkers are configured in `.cargo/config.toml`.
 ## Testing
 
 ```bash
-# Run all Rust tests
-cargo test --features sqlite
+# Run tests for a single backend
+just test              # or: cargo test --features sqlite
+just test postgres     # or: cargo test --features postgres
+
+# Run tests for all backends
+just test-all
 
 # Run tests for a specific crate
 cargo test -p obsidian_database --features sqlite
 cargo test -p modrinth
 cargo test -p curseforge
 ```
+
+## Code Quality
+
+```bash
+# Clippy for a single backend
+just clippy              # SQLite (default)
+just clippy postgres
+
+# Clippy for all backends
+just clippy-all
+
+# TypeScript type checking
+just check-frontend
+
+# Everything (frontend types + clippy for all backends)
+just check-all
+```
+
+See [Development Guide](Development-Guide) and [Justfile Reference](Justfile-Reference) for more details.

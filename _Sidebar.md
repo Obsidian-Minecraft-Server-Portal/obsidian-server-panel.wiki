@@ -1,6 +1,9 @@
 **Getting Started**
 - [Home](Home)
+- [Building from Source](Building-from-Source)
 - [Building & Running](Building-and-Running)
+- [Development Guide](Development-Guide)
+- [Justfile Reference](Justfile-Reference)
 - [Configuration](Configuration)
 
 **Architecture**
