@@ -19,12 +19,16 @@
 - [Backup API](API-Backups)
 - [Host & Monitoring API](API-Host-Monitoring)
 - [Platform APIs (Modrinth & CurseForge)](API-Platforms)
+- [Loader APIs (Fabric, Forge & NeoForge)](API-Loaders)
 
 **Internal Crates**
 - [Crate Overview](Crate-Overview)
 - [cache](Crate-Cache)
 - [modrinth](Crate-Modrinth)
 - [curseforge](Crate-Curseforge)
+- [fabric-loader](Crate-Fabric-Loader)
+- [forge-loader](Crate-Forge-Loader)
+- [neoforge-loader](Crate-NeoForge-Loader)
 - [obsidian_database](Crate-Database)
 - [obsidian-backups](Crate-Backups)
 - [obsidian-scheduler](Crate-Scheduler)
